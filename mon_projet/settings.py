@@ -30,8 +30,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     
-    # Application locale
     'utilisateurs',
+    'captcha',
 ]
 
 # ✅ Toutes les apps liées à Allauth / Google sont supprimées
@@ -131,3 +131,14 @@ LOGOUT_REDIRECT_URL = '/'
 # =========================================================================
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+RECAPTCHA_PUBLIC_KEY = '6LcO2AIsAAAAAI45EqQlqoHexFXhdlJZgMcgDG-Z'
+RECAPTCHA_PRIVATE_KEY = '6LcO2AIsAAAAAI-yRPoyf19bkNZ64qSa9qntcx4B'
+
+# (optionnel pour ignorer les erreurs de proxy en local)
+SILENCED_SYSTEM_CHECKS = ['captcha.recaptcha_test_key_error']
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+
+

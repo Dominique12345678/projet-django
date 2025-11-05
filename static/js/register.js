@@ -1,0 +1,1 @@
+// Ajoutez votre JavaScript pour register.html ici
