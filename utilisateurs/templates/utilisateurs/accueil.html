@@ -1,0 +1,19 @@
+{% extends "base.html" %} 
+
+{% block content %}
+    <h1>Bienvenue sur le projet du tout-puissant Dominique </h1>
+    
+    {% if user.is_authenticated %}
+        <p>Bonjour, {{ user.username }}.</p>
+        
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" style="background: none; border: none; padding: 0; color: #007bff; text-decoration: underline; cursor: pointer;">
+                Se déconnecter
+            </button>
+        </form>
+        {% else %}
+        <p>Veuillez vous <a href="{% url 'login' %}">connecter</a> ou vous <a href="{% url 'register' %}">inscrire</a>.</p>
+    {% endif %}
+
+{% endblock %}

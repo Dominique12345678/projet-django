@@ -1,0 +1,17 @@
+{% extends "base.html" %} 
+
+{% block content %}
+  <h2>Se connecter</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Connexion</button>
+  </form>
+  
+  {% if form.errors %}
+    <p>Nom d'utilisateur ou mot de passe invalide. Veuillez réessayer.</p>
+  {% endif %}
+  
+  <p><a href="{% url 'password_reset' %}">Mot de passe oublié ?</a></p>
+  <p>Pas encore de compte ? <a href="{% url 'register' %}">S'inscrire ici</a></p>
+{% endblock %}

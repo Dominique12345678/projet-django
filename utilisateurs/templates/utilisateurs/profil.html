@@ -1,0 +1,27 @@
+{% extends "base.html" %} 
+{% block content %}
+<div class="form-container">
+    <h2>Page de Profil</h2>
+    
+    <p>Bonjour, **{{ user.username }}** !</p>
+    
+    <div class="profile-info">
+        <h3>Informations de base :</h3>
+        <ul>
+            <li>**Nom d'utilisateur :** {{ user.username }}</li>
+            {% if user.email %}
+            <li>**Email :** {{ user.email }}</li>
+            {% endif %}
+            <li>**Date d'inscription :** {{ user.date_joined|date:"d F Y" }}</li>
+        </ul>
+    </div>
+    
+    <p>
+        <a href="{% url 'logout' %}">Se déconnecter</a>
+    </p>
+    
+    <p>
+        <a href="{% url 'password_change' %}">Changer mon mot de passe</a>
+    </p>
+</div>
+{% endblock %}
